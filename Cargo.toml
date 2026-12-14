@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────
+# Ferrofin plugin — Stash metadata provider (WASM port of
+# github.com/DirtyRacer1337/Jellyfin.Plugin.Stash).
+#
+# Build:  ./build.sh   (or:  cargo build --release --target wasm32-wasip2)
+# Output: dist/<name>.wasm  →  {ferrofin_data_dir}/plugins/, restart
+# ─────────────────────────────────────────────────────────────────────────
+[package]
+name = "ferrofin-plugin-stash"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Stash metadata provider for Ferrofin — the WASM port of Jellyfin.Plugin.Stash."
+publish = false
+
+# ── Plugin identity — single source of truth for descriptor() and the manifest
+[package.metadata.ferrofin]
+# The upstream plugin's GUID, kept so this is recognisably the same plugin.
+guid = "57b8ef5d-8835-436d-9514-a709ee25faf2"
+name = "Stash"
+description = "Pulls scene metadata (details, date, rating, studio, tags) from a Stash server."
+# Maintainer shown in the plugin manifest/dashboard (upstream's author is
+# credited in the README instead — the code is a port of their plugin).
+owner = "bpawnz"
+category = "Metadata"
+# Where this plugin lives; the release workflow derives the manifest's
+# repositoryUrl from the GitHub repo itself.
+repository = "https://github.com/bpawnzZ/ferrofin-plugin-stash"
+# The Stash endpoint is admin-configured, so the reach cannot be enumerated:
+# "*" = any public host (the server logs a loud warning for such plugins).
+# Private/LAN endpoints additionally need FERROFIN_WASM_PRIVATE_HTTP_ALLOW.
+egress = ["*"]
+
+# A WASM component is a standalone artifact, not part of a Cargo workspace.
+[workspace]
+
+[lib]
+# cdylib is what compiles to a `.wasm` on the wasm32-wasip2 target.
+crate-type = ["cdylib"]
+
+[dependencies]
+# Turns wit/ferrofin-plugin.wit into the Rust `Guest` trait + host bindings.
+wit-bindgen = "0.63"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+# Small artifacts load faster and keep the plugin's memory footprint low.
+opt-level = "s"
+lto = true
+strip = true
