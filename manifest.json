@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Stash",
+    "description": "Pulls scene metadata (details, date, rating, studio, tags) from a Stash server.",
+    "overview": "Pulls scene metadata (details, date, rating, studio, tags) from a Stash server.",
+    "owner": "bpawnz",
+    "category": "Metadata",
+    "guid": "57b8ef5d-8835-436d-9514-a709ee25faf2",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "targetAbi": "ferrofin:plugin@0.5.0",
+        "sourceUrl": "https://github.com/bpawnzZ/ferrofin-plugin-stash/releases/download/v0.1.0/ferrofin_plugin_stash.wasm",
+        "checksum": "6369a55547e742dd14105b417d474263",
+        "sha256": "ee530c777c498e55006ca2bec044057470258be24614d516e2ee1ff67141b061",
+        "timestamp": "2026-12-14T04:38:31Z",
+        "repositoryName": "bpawnzZ/ferrofin-plugin-stash",
+        "repositoryUrl": "https://github.com/bpawnzZ/ferrofin-plugin-stash"
+      }
+    ]
+  }
+]
