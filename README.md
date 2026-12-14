@@ -62,8 +62,14 @@ through the host's `http-fetch`, and the destinations it may reach are declared 
 git clone https://github.com/bpawnzZ/ferrofin-plugin-stash
 cd ferrofin-plugin-stash
 ./build.sh                       # needs rustup; rust-toolchain.toml adds wasm32-wasip2
-cp dist/ferrofin_plugin_stash.wasm  <ferrofin-data-dir>/plugins/
+cp dist/ferrofin_plugin_stash.wasm \
+   <ferrofin-data-dir>/plugins/57b8ef5d-8835-436d-9514-a709ee25faf2.wasm
 ```
+
+Name the file after the **plugin id**, not the crate. Ferrofin recognises an installed WASM plugin
+by `<plugin-id>.wasm` in `plugins/`; drop it under any other name and it still loads, but a later
+catalog install of the same plugin is refused with *"plugin id … belongs to a compiled-in extension"*
+because the server cannot tell it apart from a built-in.
 
 Restart Ferrofin. The load is confirmed in the log:
 
@@ -140,6 +146,10 @@ Jellyfin install (`*.dll` in `plugins/`) are inert — Ferrofin never loads asse
 unauthenticated screenshot request with `302 → /login`. This plugin therefore hands over
 `/scene/<id>/screenshot?apikey=…`, which answers `200 image/jpeg`. A `401` means the API key in the
 settings is wrong.
+
+**Catalog install refused: "plugin id … belongs to a compiled-in extension".** An older copy of
+this plugin is in `plugins/` under a name that is not `<plugin-id>.wasm`. Rename it, restart, then
+install again.
 
 **`wasm trap: interrupt` on the container task.** The run exceeded the plugin call budget; lower
 `LimitContainers` and run it again — the cursor keeps the work resumable.
