@@ -64,7 +64,9 @@ while IFS=$'\t' read -r tag published; do
   # at the release's tag, not the working tree's (older releases must not be
   # relabelled with a newer world version). Falls back to the current WIT
   # only for a tag whose tree predates the vendored contract.
-  abi="$(git show "$tag:wit/ferrofin-plugin.wit" 2>/dev/null \
+  # A release created by THIS run is tagged in the remote, not in this checkout, and
+  # `git show` then exits 128 — which pipefail turns into a dead manifest publish.
+  abi="$( { git show "$tag:wit/ferrofin-plugin.wit" 2>/dev/null || true; } \
     | sed -n 's/^package \(ferrofin:plugin@[0-9.]*\);$/\1/p')"
   [ -n "$abi" ] || abi="$TARGET_ABI"
   versions="$(jq -c \

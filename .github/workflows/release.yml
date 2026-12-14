@@ -64,7 +64,9 @@ jobs:
           files: dist/*.wasm
 
       # Regenerate the repository manifest from ALL releases (runs on every
-      # main push, so a manually-created release also gets picked up).
+      # main push, so a manually-created release also gets picked up). The tag
+      # published above exists only on the remote, so fetch tags first.
+      - run: git fetch --tags --force
       - run: ./scripts/gen-manifest.sh
         env:
           GH_TOKEN: ${{ github.token }}
